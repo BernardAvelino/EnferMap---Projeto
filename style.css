@@ -1,0 +1,457 @@
+/* Isso trás as fontes basicas do google, sem precisar ficar usando em todos os textos: font-family, mesmo assim alguns continuam tendo */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+/* Tentei colocar isso daqui mas por algum motivo não funciona, mas se quiser testar ou pesquisar como fazer funciona ,fica a sua disposição */
+html{
+    height: 100%;
+    scroll-behavior: smooth;
+}
+/*Cores gerais do site inteiro, entre cor de fonte, cor dos balões e etc. Pedi o chat pra me ajudar nisso pq não tinha muita noção de css, então algumas linhas estará diferente pois foi o chat quem as criou.*/
+:root{
+  --blue-dark: #1F4E79;
+  --blue-mid:  #2E6E9A;
+  --blue-light:#4BA3C3;
+  --green:     #66BB6A;
+  --green-2:   #2E7D32;
+  --accent:    #FFB74D; 
+  --bg:        #F5F7FA;
+  --card-bg:   #FFFFFF;
+  --muted:     #6B7B8C;
+  --glass:     rgba(255,255,255,0.06);
+  --shadow:    0 10px 30px rgba(31,78,121,0.12);
+  --radius:    14px;
+  --radius-sm: 10px;
+  --max-width: 1200px;
+  --transition: 280ms cubic-bezier(.2,.9,.3,1);
+}
+
+*{box-sizing:border-box}
+html,body{
+  height:100%;
+  margin:0;
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--blue-dark);
+  background: linear-gradient(180deg, #bbbbbb 0%, var(--bg) 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  line-height:1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Pra não deixar ficar aquelas linhas debaixo dos botõs _____*/
+img{max-width:100%;
+  display:block;
+  height:auto;}a{text-decoration:none;
+  color:inherit}
+
+  /*Container Base, faz todo o esqueleto de todas as partes ficarem na configuração padrão, por exemplo, centralização e etc. depois da uma olhada no HTML pra encontrar lá, abaixo o container vem mais detalhado. */
+.container{
+  width: calc(100% - 32px);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Header e topo do nav */
+header{
+  background: linear-gradient(90deg, rgba(31,78,121,0.98), rgba(46,110,154,0.95));
+  color: #fff;
+  padding: 18px 0;
+  position:sticky;
+  top:0;
+  z-index:120;
+  box-shadow: 0 8px 30px rgba(31,78,121,0.12);
+  backdrop-filter: blur(6px);
+}
+header .container{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  justify-content:space-between;
+}
+header .logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+header .logo img{
+  width:56px;
+  height:56px;
+  border-radius:12px;
+  object-fit:cover;
+  background:linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+header .logo h1{
+  font-size:20px;
+  margin:0;
+  font-weight:700;
+  letter-spacing:0.4px;
+  color:#fff;
+}
+header p{
+  margin:0;
+  font-size:13px;
+  opacity:0.95;
+  color: rgba(255,255,255,0.9);
+}
+
+/* Nav */
+nav{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:flex-end;
+}
+nav a{
+  color: rgba(255,255,255,0.95);
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:600;
+  font-size:14px;
+  transition: background var(--transition), transform var(--transition);
+}
+nav a:hover, nav a:focus{
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-2px);
+  outline: none;
+}
+.cta-top {
+  background: var(--green);
+  color: #fff;
+  padding:8px 14px;
+  border-radius:10px;
+  box-shadow: 0 8px 20px rgba(102,187,106,0.18);
+}
+.cta-top:hover{ filter:brightness(.98); transform:translateY(-3px) }
+
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-size: cover;
+  background-position: center;
+  animation: slide 15s infinite;
+  z-index: -1;
+  display: block;
+}
+
+@keyframes slide {
+  0%   { background-image: url("img/vansaude.jpg"); }
+  33%  { background-image: url("img/medico.jpg"); }
+  66%  { background-image: url("img/clinica.png"); }
+  100% { background-image: url("img/equipe.jpg"); }
+}
+
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background: radial-gradient(1200px 300x at 10% 20%, rgba(102,187,106,0.06), transparent 10%),
+              radial-gradient(1000px 300px at 90% 80%, rgba(75,163,195,0.06), transparent 10%);
+  pointer-events:none;
+}
+.hero .container{
+  display:flex;
+  gap:32px;
+  align-items:center;
+  justify-content:space-between;
+  z-index:2;
+  position:relative;
+}
+.hero-text{
+  flex:1;
+  min-width:260px;
+  background-color: #1F4E79;
+  padding: 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.hero-text h2{
+  margin:0 0 12px 0;
+  font-size:34px;
+  line-height:1.07;
+  font-weight:800;
+  letter-spacing:-0.3px;
+  color:#fff;
+  text-shadow:0 8px 30px rgba(15,36,60,0.25);
+}
+.hero-text p{
+  margin:0 0 18px 0;
+  color: rgba(255,255,255,0.9);
+  font-weight:500;
+  max-width: 56ch;
+}
+.cta-btn{
+  display:inline-block;
+  background: linear-gradient(90deg, var(--green), #55c06a);
+  color:#fff;
+  padding:12px 18px;
+  border-radius:12px;
+  font-weight:700;
+  box-shadow: 0 14px 30px rgba(34,197,94,0.14);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.cta-btn:hover, .cta-btn:focus{
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(34,197,94,0.18);
+  outline: none;
+}
+
+/* Hero image mockup */
+.hero-img{
+  width:320px;
+  max-width: 38%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+}
+.hero-img img{
+  width:100%;
+  box-shadow: 0 40px 70px rgba(27,60,100,0.18);
+  transform: perspective(800px) rotateY(-6deg) translateY(-4px);
+  transition: transform var(--transition);
+}
+.hero-img img:hover{ transform: perspective(800px) rotateY(0deg) translateY(-6px) }
+
+/* Moving background gradient to convey speed (subtle) */
+@keyframes gradientShift {
+  0%{ background-position: 0% 50%; }
+  50%{ background-position: 100% 50%; }
+  100%{ background-position: 0% 50%; }
+}
+.hero {
+  background: linear-gradient(120deg, rgba(31,78,121,1) 0%, rgba(46,110,154,0.95) 30%, rgba(75,163,195,0.85) 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 18s ease infinite;
+}
+
+/* PARTE DO SOBRE */
+section{
+  padding: 44px 0;
+}
+section h2{
+  font-size:22px;
+  margin:0 0 18px 0;
+  color: var(--blue-dark);
+  font-weight:700;
+}
+.card{
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding:30px;
+  box-shadow: 0 8px 30px rgba(31,78,121,0.05);
+  border: 1px solid rgba(31,78,121,0.04);
+}
+
+/* Grid utilities */
+.grid{
+  display:grid;
+  gap:18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+#diferenciais{
+  margin: 50px;
+}
+/* Configuração dos balões do DIFERENCIAIS */
+#diferenciais .card{
+  text-align:left;
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:18px;
+  background-color: #2b5077;
+  color: white;
+}
+
+/* Configuração das imagens do DIFERENCIAIS */
+#diferenciais .card img{
+  width:64px;
+  height:64px;
+  border-radius:12px;
+  object-fit:cover;
+  background: linear-gradient(135deg, rgba(75,163,195,0.12), rgba(102,187,106,0.06));
+  padding:10px;
+}
+
+/* Parte do balão do IMPACTO ESPERADO*/
+.impacto{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  justify-content:space-between;
+  padding: 22px;
+}
+.impacto > div{
+  background: linear-gradient(180deg, rgba(75,163,195,0.06), rgba(102,187,106,0.02));
+  border-radius:12px;
+  padding:18px;
+  flex:1;
+  text-align:center;
+  margin: 6px;
+  box-shadow: 0 8px 22px rgba(31,78,121,0.04);
+}
+.impacto strong{
+  display:block;
+  font-size:28px;
+  font-weight:800;
+  color: var(--blue-dark);
+}
+.impacto br{ display:none; }
+
+/* LISTA DE BENEFICIOS*/
+#beneficios .card ul{
+  margin:0;
+  padding-left:18px;
+  color: var(--muted);
+  list-style: none;
+}
+#beneficios .card ul li{
+  padding:10px 0;
+  position:relative;
+  font-weight:600;
+}
+#beneficios .card ul li::before{
+  content: "✔";
+  position:absolute;
+  left:-22px;
+  color: var(--green);
+  font-weight:700;
+}
+
+/* PARTE DA TECNOLOGIAS e SEGURANÇA, estão juntas pois usaram a mesma configuranção para os dois. - balão */
+#tecnologias .card, #segurança .card{
+  background: linear-gradient(180deg, #fff, #f8fbfc);
+}
+
+/* Animação dos cards que contem fade-in */
+.fade-in{
+  opacity:0;
+  transform: translateY(8px);
+  animation: fadeUp 760ms var(--transition) forwards;
+}
+@keyframes fadeUp{
+  to{ opacity:1; transform: translateY(0); }
+}
+
+/* Footer */
+footer{
+  padding: 24px 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+  margin-top: 24px;
+}
+
+/* Configuração para algumas telas que são menores, é aquele macete da tela se ajustar ao diminuir. */
+@media (max-width: 900px){
+  header .container{ flex-direction:column; gap:10px; align-items:stretch; }
+  nav{ justify-content:space-between; flex-wrap:wrap; }
+  .hero .container{ flex-direction:column-reverse; align-items:center; gap:20px; }
+  .hero-img{ width:60%; max-width:320px; }
+  .hero-text{ width:100%; text-align:center; padding:22px; border-radius:18px; }
+  .impacto{ flex-direction:column; text-align:center; }
+  .impacto > div{ width:100%; margin:6px 0; }
+  .team{ justify-content:center; }
+  #diferenciais .card{ flex-direction:column; align-items:center; text-align:center; }
+  #diferenciais .card img{ margin-bottom:10px; }
+}
+
+/* Esse é pra se ajustar para telefone celular */
+@media (max-width:420px){
+  header .logo h1{ font-size:18px; }
+  .hero-text h2{ font-size:22px; }
+  .hero-text p{ font-size:14px; }
+  .cta-btn{ padding:10px 14px; font-size:14px; }
+}
+
+/* PARTE DE FORMULARIO DE CONTATO */
+.card:hover{
+  transform: translateY(-6px);
+  transition: transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 26px 60px rgba(31,78,121,0.10);
+}
+
+/* BALÃO DA PARTE DE FORMULARIO DE CONTATO*/
+#contato .card{
+  display:grid;
+  grid-template-columns: 1fr 360px;
+  gap:18px;
+  background-color: #1f3348;
+  
+}
+@media (max-width:900px){
+  #contato .card{ grid-template-columns: 1fr; }
+}
+.form-field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:10px;
+}
+.form-field label{
+  font-weight:600;
+  color: white;
+}
+.form-field input, .form-field textarea, .form-field select{
+  width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid #000000;
+  background:#ffffff;
+  font-size:14px;
+  outline:none;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+.form-field input:focus, .form-field textarea:focus{
+  box-shadow: 0 10px 30px rgba(46,110,154,0.06);
+  border-color: var(--blue-mid);
+}
+.form-enviar{
+  background-color: #52cdf3;
+  border: #000000;
+  padding: 12px;
+  gap: 10px;
+  border-radius: 10px;
+  box-shadow: 0 14px 30px rgba(34,197,94,0.14);
+  transition: transform var(--transition), box-shadow var(--transition);
+  background: linear-gradient(90deg, var(--accent), #ffc36a);
+  font-family:Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  cursor:pointer;
+}
+.form-cta{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  border-radius: 16px;
+
+}
+.form-cta button{
+  background: linear-gradient(90deg, var(--accent), #ffc36a);
+  color:#1f3348;
+  border:0;
+  padding:12px 16px;
+  border-radius:10px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow: 0 16px 40px rgba(255,183,77,0.12);
+}
+.form-cta button:hover{ transform: translateY(-3px) }
+
+
